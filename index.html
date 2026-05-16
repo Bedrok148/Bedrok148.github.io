@@ -1,0 +1,771 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Портфолио разработчика игр</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --bg: #06130b;
+      --surface: #0b1f14;
+      --surface-2: #123322;
+      --text: #f8fafc;
+      --muted: #9fb8ab;
+      --accent: #22c55e;
+      --accent-2: #10b981;
+      --border: rgba(255,255,255,0.08);
+      --radius: 18px;
+      --shadow: 0 20px 60px rgba(0,0,0,0.45);
+      --container: 1200px;
+    }
+
+    body {
+      font-family: Inter, Roboto, system-ui, sans-serif;
+      background:
+        radial-gradient(circle at top right, rgba(34,197,94,0.16), transparent 30%),
+        radial-gradient(circle at top left, rgba(16,185,129,0.12), transparent 30%),
+        linear-gradient(135deg, #03120a, #071b12);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.6;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: min(var(--container), calc(100% - 32px));
+      margin: 0 auto;
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(12px);
+      background: rgba(2, 6, 23, 0.75);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .header-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 18px 0;
+      gap: 20px;
+    }
+
+    .logo {
+      font-size: 1.35rem;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+    }
+
+    .logo span {
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    nav {
+      display: flex;
+      gap: 20px;
+    }
+
+    nav a {
+      color: var(--muted);
+      transition: .25s;
+      font-weight: 500;
+    }
+
+    nav a:hover {
+      color: white;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 80px 0 50px;
+      text-align: center;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.2rem, 6vw, 4.8rem);
+      font-weight: 900;
+      line-height: 1.1;
+      margin-bottom: 16px;
+    }
+
+    .hero p {
+      color: var(--muted);
+      max-width: 720px;
+      margin: 0 auto;
+      font-size: 1.1rem;
+    }
+
+    /* Filters */
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 30px;
+    }
+
+    .filter-btn {
+      padding: 10px 18px;
+      border: 1px solid var(--border);
+      background: rgba(255,255,255,0.04);
+      color: var(--text);
+      border-radius: 999px;
+      cursor: pointer;
+      transition: .25s;
+    }
+
+    .filter-btn.active,
+    .filter-btn:hover {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      border-color: transparent;
+    }
+
+    /* Projects Grid */
+    .projects {
+      padding: 10px 0 80px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .card {
+      background: rgba(17,24,39,0.8);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      cursor: pointer;
+      transition: .35s ease;
+      box-shadow: var(--shadow);
+    }
+
+    .card:hover {
+      transform: translateY(-8px) scale(1.01);
+      border-color: rgba(34,197,94,0.35);
+    }
+
+    .card-image {
+      aspect-ratio: 16 / 9;
+      overflow: hidden;
+    }
+
+    .card-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform .5s ease;
+    }
+
+    .card:hover .card-image img {
+      transform: scale(1.06);
+    }
+
+    .card-body {
+      padding: 20px;
+    }
+
+    .card-title {
+      font-size: 1.25rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .card-meta {
+      color: var(--muted);
+      font-size: .95rem;
+    }
+
+    /* Sections */
+    section.info {
+      padding: 40px 0 80px;
+    }
+
+    .section-title {
+      font-size: 2rem;
+      margin-bottom: 16px;
+    }
+
+    .section-text {
+      color: var(--muted);
+      max-width: 800px;
+    }
+
+    /* Modal */
+    .modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.75);
+      backdrop-filter: blur(10px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      opacity: 0;
+      visibility: hidden;
+      transition: .3s;
+      z-index: 100;
+    }
+
+    .modal.active {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .modal-content {
+      width: min(1100px, 100%);
+      max-height: 90vh;
+      overflow-y: auto;
+      background: #0f172a;
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 32px;
+      position: relative;
+      box-shadow: var(--shadow);
+    }
+
+    .close-btn {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      width: 42px;
+      height: 42px;
+      border: none;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.08);
+      color: white;
+      font-size: 1.5rem;
+      cursor: pointer;
+    }
+
+    .modal-title {
+      font-size: clamp(2rem, 5vw, 3.5rem);
+      margin-bottom: 20px;
+      padding-right: 50px;
+    }
+
+    .modal-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 32px;
+      margin-bottom: 32px;
+    }
+
+    .tech {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+    }
+
+    .tech h3 {
+      margin-bottom: 12px;
+    }
+
+    .tech ul {
+      list-style: none;
+      color: var(--muted);
+    }
+
+    .tech li + li {
+      margin-top: 8px;
+    }
+
+    .bio p {
+      color: var(--muted);
+    }
+
+    .screenshots {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+
+    .screenshots img {
+      border-radius: 14px;
+      cursor: pointer;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+      width: 100%;
+      transition: .25s;
+    }
+
+    .screenshots img:hover {
+      transform: scale(1.02);
+    }
+
+    /* Lightbox */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.92);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      visibility: hidden;
+      transition: .3s;
+      z-index: 200;
+      padding: 20px;
+    }
+
+    .lightbox.active {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .lightbox img {
+      max-width: 90vw;
+      max-height: 85vh;
+      border-radius: 12px;
+    }
+
+    .lightbox-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      border: none;
+      background: rgba(255,255,255,0.1);
+      color: white;
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      cursor: pointer;
+      font-size: 1.6rem;
+    }
+
+    .prev { left: 20px; }
+    .next { right: 20px; }
+
+    .lightbox-close {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      border: none;
+      background: rgba(255,255,255,0.1);
+      color: white;
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      font-size: 1.4rem;
+      cursor: pointer;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 30px 0;
+      text-align: center;
+      color: var(--muted);
+    }
+
+    /* Responsive */
+    @media (max-width: 992px) {
+      .grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .modal-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 768px) {
+      nav {
+        display: none;
+      }
+
+      .screenshots {
+        grid-template-columns: 1fr;
+      }
+
+      .modal-content {
+        padding: 24px;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        padding-top: 50px;
+      }
+
+      .lightbox-btn {
+        width: 44px;
+        height: 44px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container header-inner">
+      <div class="logo"><span>Дмитриенко Виталий</span></div>
+      <nav>
+        <a href="#about">Обо мне</a>
+        <a href="#contacts">Контакты</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero container">
+      <h1>Портфолио игровых проектов</h1>
+      <p>
+        Подборка моих игр с подробными биографиями, техническими деталями и галереями скриншотов.
+      </p>
+      <div class="filters" id="filters"></div>
+    </section>
+
+    <section class="projects container">
+      <div class="grid" id="projectsGrid"></div>
+    </section>
+
+    <section class="info container" id="about">
+      <h2 class="section-title">Обо мне</h2>
+      <p class="section-text">
+        Я — разработчик игр. Создаю уникальные проекты и делюсь ими на своём сайте: от первых прототипов до релизов. Также я ученик кибершколы KiberOne
+      </p>
+    </section>
+
+    <section class="info container" id="contacts">
+      <h2 class="section-title">Контакты</h2>
+      <p class="section-text">
+        Email: hopeloge1234@gmail.com<br>
+        Telegram: @Bald_1233<br>
+      </p>
+    </section>
+  </main>
+
+  <footer>
+    © 2026 Дмитриенко Виталий. Все права защищены.
+  </footer>
+
+  <!-- Modal -->
+  <div class="modal" id="projectModal">
+    <div class="modal-content">
+      <button class="close-btn" id="closeModal">×</button>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <!-- Lightbox -->
+  <div class="lightbox" id="lightbox">
+    <button class="lightbox-close" id="lightboxClose">×</button>
+    <button class="lightbox-btn prev" id="prevBtn">‹</button>
+    <img id="lightboxImage" src="" alt="">
+    <button class="lightbox-btn next" id="nextBtn">›</button>
+  </div>
+
+  <script>
+    const projects = [
+      {
+        id: 'space-ranger',
+        title: 'Ненастоящее казино(наверное)',
+        genre: 'Казино',
+        cover: 'kazik.PNG',
+        biography: 'Ненастоящее казино для развлечения,в игре можно просто потратить время и развлечься. Если ты проиграл то можно просто перезапустить игру и начать занова!',
+        tech: {
+          engine: 'Unity',
+          platforms: 'Windows, Linux',
+          release: '2025'
+        },
+        screenshots: [
+          'kazik2.PNG',
+          'kazik.PNG'
+        ]
+      },
+      {
+        id: 'old-castle',
+        title: 'Тамагочи с питомцем',
+        genre: 'Тамагочи',
+        cover: 'tamagochi.PNG',
+        biography: 'Игра Тамагочи где вы должны растить свое питомца, ухаживать за ним и лечить, питомца можна назвать именем которое вы захотите.Питомца нужно кормить и также следить что бы он не заболел. Что бы заработать деньги на еду и лекарства нужно кликать(нажимать) на питомца за это дают деньги, но при нажатие у питомца падает выносливость(вроде).',
+        tech: {
+          engine: 'Unreal Engine 5',
+          platforms: 'Windows, PlayStation',
+          release: '2024'
+        },
+        screenshots: [
+          'tamagochi.PNG',
+          'tamagochi2.PNG',
+          'tamagochi3.PNG'
+        ]
+      },
+      {
+        id: 'survival-race',
+        title: 'Лес забытых Огоньков',
+        genre: 'Визуальная новелла',
+        cover: 'novela0.PNG',
+        biography: 'Визуальная Новелла "Лес забытых огоньков". В это новелле вы должны спасти свою сестру которую похитил загадочный лес, по пути вам будут встречатся разные персонажы загадочного леса.',
+        tech: {
+          engine: 'Unity',
+          platforms: 'Windows, Android',
+          release: '2026'
+        },
+        screenshots: [
+          'novela4.PNG',
+          'novela3.PNG',
+          'novela2.PNG',
+          'novela5.PNG',
+          'novela7.PNG',
+          'novela0.PNG',
+          'novela.PNG'
+        ]
+      },
+      {
+        id: 'survival1-race',
+        title: 'Лабиринт',
+        genre: 'Лабиринт',
+        cover: 'lab.PNG',
+        biography: 'Лабиринт в котором есть мины и порталы. Что бы пройти лабиринт нужно собрать все монеты и покинуть лабиринт, в игру лабиринт также есть доска ТОПа в которую можно попасть пройдя уровень быстрее всех. Также в игре есть уровни сложности.',
+        tech: {
+          engine: 'Unity',
+          platforms: 'Windows, Android',
+          release: '2026'
+        },
+        screenshots: [
+          'lab.PNG',
+          'lab2.PNG',
+          'lab3.PNG'
+        ]
+      },
+      {
+        id: 'survival2-race',
+        title: 'Backrooms',
+        genre: 'Backrooms',
+        cover: 'back2.jpg',
+        biography: 'Игра лабиринт в стиле Backrooms в котором нужно найти выход ввиде двери, но за тобой бегает монстр который тебя пугает(мне было лень искать выход так что картинки не будет).',
+        tech: {
+          engine: 'Unity',
+          platforms: 'Windows, Android',
+          release: '2026'
+        },
+        screenshots: [
+          'back.png',
+          'back1.png'
+        ]
+      },
+      {
+        id: 'survival3-race',
+        title: 'Архитектор судьбы',
+        genre: 'Архитектор судьбы',
+        cover: 'hz.PNG',
+        biography: '«Архитектор судьбы» — это фэнтезийная игра в стиле Minecraft, где ваш путь начинается на бескрайней плоской равнине. Ни гор, ни океанов — только ровная земля, уходящая за горизонт. Но этот пустой мир станет холстом для вашей судьбы. Добывайте блоки ресурсов: камень, древесину, редкие руды и таинственные артефакты, спрятанные в недрах плоскости. Стройте убежища, шахты и целые города, возвышающиеся над ровной поверхностью. Встречайте странствующих персонажей — загадочных кузнецов, бродячих торговцев, хранителей забытых карт. Общайтесь с ними, заключайте союзы или соперничайте за редкие ресурсы. Каждый диалог и каждый построенный блок влияют на то, как развернётся ваша история. Нет магии — только ваша воля, топор и кирка. Станьте архитектором не только зданий, но и собственной судьбы в мире, где плоскость — это не ограничение, а возможность.',
+        tech: {
+          engine: 'Unity',
+          platforms: 'Windows, Android',
+          release: '2026'
+        },
+        screenshots: [
+          'hz.PNG',
+          'hz2.PNG',
+          'hz3.PNG',
+          'hz4.PNG',
+          'hz5.PNG'
+        ]
+      },
+      {
+        id: 'survival4-race',
+        title: 'Взлом пароля',
+        genre: 'Взлом пароля',
+        cover: 'vz2.PNG',
+        biography: 'Это код который может угадать твой пароль только для этого нужно время(Мне было лень ждать пока он угадает пароль так что без показа отгаданого пароля, там надо очень много времени)',
+        tech: {
+          engine: 'Unity',
+          platforms: 'Windows, Android',
+          release: '2026'
+        },
+        screenshots: [
+          'vz.PNG',
+          'vz2.PNG',
+          'vz3.PNG'
+        ]
+      }
+    ];
+
+    const grid = document.getElementById('projectsGrid');
+    const modal = document.getElementById('projectModal');
+    const modalBody = document.getElementById('modalBody');
+    const closeModalBtn = document.getElementById('closeModal');
+    const filters = document.getElementById('filters');
+
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImage = document.getElementById('lightboxImage');
+    const lightboxClose = document.getElementById('lightboxClose');
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
+
+    let currentImages = [];
+    let currentIndex = 0;
+
+    function renderProjects(list = projects) {
+      grid.innerHTML = list.map(project => `
+        <article class="card" onclick="openProject('${project.id}')">
+          <div class="card-image">
+            <img src="${project.cover}" alt="${project.title}">
+          </div>
+          <div class="card-body">
+            <h3 class="card-title">${project.title}</h3>
+            <p class="card-meta">${project.genre}</p>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    function openProject(id) {
+      const project = projects.find(p => p.id === id);
+      if (!project) return;
+
+      modalBody.innerHTML = `
+        <h2 class="modal-title">${project.title}</h2>
+
+        <div class="modal-grid">
+          <div class="bio">
+            <h3>Биография</h3>
+            <p>${project.biography}</p>
+          </div>
+
+          
+        </div>
+
+        <h3 style="margin-bottom:16px;">Скриншоты</h3>
+        <div class="screenshots">
+          ${project.screenshots.map((img, index) => `
+            <img src="${img}" alt="${project.title}" onclick="openLightbox('${project.id}', ${index})">
+          `).join('')}
+        </div>
+      `;
+
+      modal.classList.add('active');
+      document.body.style.overflow = 'hidden';
+      history.pushState({ project: id }, '', '#' + id);
+    }
+
+    function closeModal() {
+      modal.classList.remove('active');
+      document.body.style.overflow = '';
+      history.pushState('', document.title, window.location.pathname + window.location.search);
+    }
+
+    function openLightbox(projectId, index) {
+      const project = projects.find(p => p.id === projectId);
+      currentImages = project.screenshots;
+      currentIndex = index;
+      updateLightbox();
+      lightbox.classList.add('active');
+    }
+
+    function updateLightbox() {
+      lightboxImage.src = currentImages[currentIndex];
+    }
+
+    function closeLightbox() {
+      lightbox.classList.remove('active');
+    }
+
+    function showPrev() {
+      currentIndex = (currentIndex - 1 + currentImages.length) % currentImages.length;
+      updateLightbox();
+    }
+
+    function showNext() {
+      currentIndex = (currentIndex + 1) % currentImages.length;
+      updateLightbox();
+    }
+
+    function renderFilters() {
+      const genres = ['Все', ...new Set(projects.map(p => p.genre))];
+
+      filters.innerHTML = genres.map((genre, index) => `
+        <button class="filter-btn ${index === 0 ? 'active' : ''}" data-genre="${genre}">
+          ${genre}
+        </button>
+      `).join('');
+
+      filters.querySelectorAll('.filter-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          filters.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+
+          const genre = btn.dataset.genre;
+          renderProjects(
+            genre === 'Все'
+              ? projects
+              : projects.filter(p => p.genre === genre)
+          );
+        });
+      });
+    }
+
+    closeModalBtn.addEventListener('click', closeModal);
+    modal.addEventListener('click', e => {
+      if (e.target === modal) closeModal();
+    });
+
+    lightboxClose.addEventListener('click', closeLightbox);
+    lightbox.addEventListener('click', e => {
+      if (e.target === lightbox) closeLightbox();
+    });
+
+    prevBtn.addEventListener('click', showPrev);
+    nextBtn.addEventListener('click', showNext);
+
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') {
+        closeLightbox();
+        closeModal();
+      }
+      if (lightbox.classList.contains('active')) {
+        if (e.key === 'ArrowLeft') showPrev();
+        if (e.key === 'ArrowRight') showNext();
+      }
+    });
+
+    window.addEventListener('load', () => {
+      renderProjects();
+      renderFilters();
+
+      const hash = location.hash.replace('#', '');
+      if (hash) openProject(hash);
+    });
+
+    window.addEventListener('popstate', () => {
+      const hash = location.hash.replace('#', '');
+      if (hash) {
+        openProject(hash);
+      } else {
+        modal.classList.remove('active');
+        document.body.style.overflow = '';
+      }
+    });
+  </script>
+</body>
+</html>
